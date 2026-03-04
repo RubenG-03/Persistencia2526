@@ -43,7 +43,7 @@ public class SecurityConfig {
 		return httpSecurity
 				.csrf(config -> config.disable())
 				.authorizeHttpRequests(auth -> {
-						auth.requestMatchers("/users/hello").permitAll();
+						auth.requestMatchers("/users/hello").hasRole("ADMIN");
 						auth.anyRequest().authenticated();
 						})
 				.sessionManagement(sess -> {
